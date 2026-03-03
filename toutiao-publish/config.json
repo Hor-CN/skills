@@ -1,0 +1,47 @@
+{
+  "name": "toutiao-publish",
+  "version": "2.0.0",
+  "description": "今日头条自动发布微头条 Skill（脚本嵌入版）",
+  "author": "ai-hor <horcn@qq.com>",
+  "activation": {
+    "keywords": [
+      "发布今日头条",
+      "发微头条",
+      "头条发布",
+      "今日头条发文章",
+      "toutiao 发布",
+      "头条发内容",
+      "退出登录",
+      "登录状态",
+      "查看账号"
+    ],
+    "patterns": [
+      "帮我.*发布.*头条",
+      "在.*头条.*发",
+      "发布.*微头条",
+      "退出.*头条",
+      "头条.*退出"
+    ]
+  },
+  "content": {
+    "minLength": 500,
+    "maxLength": 2000,
+    "hashtags": {
+      "min": 3,
+      "max": 5
+    },
+    "firstPublish": true
+  },
+  "browser": {
+    "timeout": 30000,
+    "retryCount": 3
+  },
+  "urls": {
+    "publish": "https://mp.toutiao.com/profile_v4/weitoutiao/publish",
+    "login": "https://mp.toutiao.com/login/"
+  },
+  "limits": {
+    "dailyPublish": 10,
+    "hourlyPublish": 3
+  }
+}
